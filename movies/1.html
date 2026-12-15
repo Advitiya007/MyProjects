@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="1.css">
+    <title>Document</title>
+</head>
+<body>
+     <div class="container">
+        <header class="header">
+            <div class="logo">🎬 CineHub</div>
+            
+            <div class="search-section">
+                <div class="search-container">
+                    <input type="text" class="search-input" placeholder="Search for movies..." id="searchInput">
+                    <button class="search-btn" id="searchBtn">🔍</button>
+                    <div class="dropdown" id="dropdown"></div>
+                </div>
+            </div>
+            
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">All Movies</button>
+                <button class="filter-btn" data-filter="action">Action</button>
+                <button class="filter-btn" data-filter="drama">Drama</button>
+                <button class="filter-btn" data-filter="comedy">Comedy</button>
+                <button class="filter-btn" data-filter="thriller">Thriller</button>
+                <button class="filter-btn" data-filter="rating">Top Rated</button>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <h2 class="section-title">Featured Movies</h2>
+            <div class="movies-grid" id="moviesGrid"></div>
+        </main>
+    </div>
+
+    <div class="movie-detail" id="movieDetail">
+        <div class="movie-detail-content">
+            <button class="close-btn" id="closeBtn">×</button>
+            <div id="movieDetailContent"></div>
+        </div>
+    </div>
+
+    
+</body>
+ <script>
+        const movies = [
+            { id: 1, title: "The Dark Knight", year: 2008, genre: "action", rating: 9.0, director: "Christopher Nolan", plot: "When the menace known as the Joker wreaks havoc and chaos on the people of Gotham, Batman must accept one of the greatest psychological and physical tests of his ability to fight injustice." },
+            { id: 2, title: "Pulp Fiction", year: 1994, genre: "drama", rating: 8.9, director: "Quentin Tarantino", plot: "A burger-loving hit man, his philosophical partner, a drug-addled gangster's moll and a washed-up boxer converge in this sprawling, comedic crime caper." },
+            { id: 3, title: "The Godfather", year: 1972, genre: "drama", rating: 9.2, director: "Francis Ford Coppola", plot: "The aging patriarch of an organized crime dynasty transfers control of his clandestine empire to his reluctant son." },
+            { id: 4, title: "Forrest Gump", year: 1994, genre: "drama", rating: 8.8, director: "Robert Zemeckis", plot: "The presidencies of Kennedy and Johnson, the events of Vietnam, Watergate and other historical events unfold from the perspective of an Alabama man with an IQ of 75." },
+            { id: 5, title: "Inception", year: 2010, genre: "action", rating: 8.7, director: "Christopher Nolan", plot: "A thief who steals corporate secrets through the use of dream-sharing technology is given the inverse task of planting an idea into the mind of a C.E.O." },
+            { id: 6, title: "The Matrix", year: 1999, genre: "action", rating: 8.7, director: "The Wachowskis", plot: "A computer hacker learns from mysterious rebels about the true nature of his reality and his role in the war against its controllers." },
+            { id: 7, title: "Goodfellas", year: 1990, genre: "drama", rating: 8.7, director: "Martin Scorsese", plot: "The story of Henry Hill and his life in the mob, covering his relationship with his wife Karen Hill and his mob partners Jimmy Conway and Tommy DeVito." },
+            { id: 8, title: "The Departed", year: 2006, genre: "thriller", rating: 8.5, director: "Martin Scorsese", plot: "An undercover cop and a police informant play a cat-and-mouse game with each other as they attempt to find out the other's identity." },
+            { id: 9, title: "Fight Club", year: 1999, genre: "drama", rating: 8.8, director: "David Fincher", plot: "An insomniac office worker and a devil-may-care soapmaker form an underground fight club that evolves into something much more." },
+            { id: 10, title: "The Shawshank Redemption", year: 1994, genre: "drama", rating: 9.3, director: "Frank Darabont", plot: "Two imprisoned men bond over a number of years, finding solace and eventual redemption through acts of common decency." },
+            { id: 11, title: "Interstellar", year: 2014, genre: "action", rating: 8.6, director: "Christopher Nolan", plot: "A team of explorers travel through a wormhole in space in an attempt to ensure humanity's survival." },
+            { id: 12, title: "The Prestige", year: 2006, genre: "thriller", rating: 8.5, director: "Christopher Nolan", plot: "After a tragic accident, two stage magicians engage in a battle to create the ultimate illusion while sacrificing everything they have to outwit each other." },
+            { id: 13, title: "Parasite", year: 2019, genre: "thriller", rating: 8.6, director: "Bong Joon-ho", plot: "A poor family schemes to become employees of a rich family by infiltrating their household and posing as unrelated, highly qualified individuals." },
+            { id: 14, title: "The Grand Budapest Hotel", year: 2014, genre: "comedy", rating: 8.1, director: "Wes Anderson", plot: "A writer encounters the owner of an aging high-class hotel, who tells him of his early years serving as a lobby boy in the hotel's glorious years under an exceptional concierge." },
+            { id: 15, title: "Mad Max: Fury Road", year: 2015, genre: "action", rating: 8.1, director: "George Miller", plot: "In a post-apocalyptic wasteland, a woman rebels against a tyrannical ruler in search for her homeland with the aid of a group of female prisoners." },
+            { id: 16, title: "Joker", year: 2019, genre: "drama", rating: 8.4, director: "Todd Phillips", plot: "In Gotham City, mentally troubled comedian Arthur Fleck is disregarded and mistreated by society. He then embarks on a downward spiral of revolution and bloody crime." },
+            { id: 17, title: "Get Out", year: 2017, genre: "thriller", rating: 7.7, director: "Jordan Peele", plot: "A young African-American visits his white girlfriend's parents for the weekend, where his simmering uneasiness about their reception of him eventually reaches a boiling point." },
+            { id: 18, title: "Knives Out", year: 2019, genre: "comedy", rating: 7.9, director: "Rian Johnson", plot: "A detective investigates the death of a patriarch of an eccentric, combative family." },
+            { id: 19, title: "Spider-Man: Into the Spider-Verse", year: 2018, genre: "action", rating: 8.4, director: "Bob Persichetti", plot: "Teen Miles Morales becomes the Spider-Man of his universe, and must join with five spider-powered individuals from other dimensions to stop a threat for all realities." },
+            { id: 20, title: "1917", year: 2019, genre: "action", rating: 8.3, director: "Sam Mendes", plot: "April 6th, 1917. As a regiment assembles to wage war deep in enemy territory, two soldiers are assigned to race against time and deliver a message that will stop 1,600 men from walking straight into a deadly trap." }
+        ];
+
+        let filteredMovies = movies;
+        let currentFilter = 'all';
+
+        function renderMovies(moviesToRender) {
+            const grid = document.getElementById('moviesGrid');
+            grid.innerHTML = '';
+
+            moviesToRender.forEach(movie => {
+                const movieCard = document.createElement('div');
+                movieCard.className = 'movie-card';
+                movieCard.innerHTML = `
+                    <div class="movie-poster">${movie.title}</div>
+                    <div class="movie-info">
+                        <div class="movie-title">${movie.title}</div>
+                        <div class="movie-year">${movie.year}</div>
+                        <div class="movie-rating">⭐ ${movie.rating}</div>
+                    </div>
+                `;
+                movieCard.addEventListener('click', () => showMovieDetail(movie));
+                grid.appendChild(movieCard);
+            });
+        }
+
+        function showMovieDetail(movie) {
+            const detail = document.getElementById('movieDetail');
+            const content = document.getElementById('movieDetailContent');
+            
+            content.innerHTML = `
+                <h2>${movie.title} (${movie.year})</h2>
+                <p><strong>Director:</strong> ${movie.director}</p>
+                <p><strong>Genre:</strong> ${movie.genre.charAt(0).toUpperCase() + movie.genre.slice(1)}</p>
+                <p><strong>Rating:</strong> ⭐ ${movie.rating}/10</p>
+                <p><strong>Plot:</strong> ${movie.plot}</p>
+                
+                <div class="imdb-section">
+                    <h3>🎬 IMDb Information</h3>
+                    <p><strong>IMDb Rating:</strong> ${movie.rating}/10</p>
+                    <p><strong>Year:</strong> ${movie.year}</p>
+                    <p><strong>Director:</strong> ${movie.director}</p>
+                    <p><strong>Genre:</strong> ${movie.genre.charAt(0).toUpperCase() + movie.genre.slice(1)}</p>
+                    <p><strong>Plot Summary:</strong> ${movie.plot}</p>
+                    <p><em>This is a demo version. In a real application, this would connect to the actual IMDb API to fetch complete movie information, cast details, reviews, and more.</em></p>
+                </div>
+            `;
+            
+            detail.style.display = 'flex';
+        }
+
+        function filterMovies(filterType) {
+            currentFilter = filterType;
+            
+            if (filterType === 'all') {
+                filteredMovies = movies;
+            } else if (filterType === 'rating') {
+                filteredMovies = movies.filter(movie => movie.rating >= 8.5).sort((a, b) => b.rating - a.rating);
+            } else {
+                filteredMovies = movies.filter(movie => movie.genre === filterType);
+            }
+            
+            renderMovies(filteredMovies);
+        }
+
+        function searchMovies(query) {
+            if (!query.trim()) {
+                filterMovies(currentFilter);
+                return;
+            }
+            
+            const searchResults = filteredMovies.filter(movie => 
+                movie.title.toLowerCase().includes(query.toLowerCase()) ||
+                movie.director.toLowerCase().includes(query.toLowerCase()) ||
+                movie.genre.toLowerCase().includes(query.toLowerCase())
+            );
+            
+            renderMovies(searchResults);
+        }
+
+        function showDropdown(query) {
+            const dropdown = document.getElementById('dropdown');
+            
+            if (!query.trim()) {
+                dropdown.style.display = 'none';
+                return;
+            }
+            
+            const suggestions = movies.filter(movie => 
+                movie.title.toLowerCase().includes(query.toLowerCase())
+            ).slice(0, 8);
+            
+            if (suggestions.length === 0) {
+                dropdown.style.display = 'none';
+                return;
+            }
+            
+            dropdown.innerHTML = '';
+            suggestions.forEach(movie => {
+                const item = document.createElement('div');
+                item.className = 'dropdown-item';
+                item.textContent = `${movie.title} (${movie.year})`;
+                item.addEventListener('click', () => {
+                    document.getElementById('searchInput').value = movie.title;
+                    dropdown.style.display = 'none';
+                    searchMovies(movie.title);
+                });
+                dropdown.appendChild(item);
+            });
+            
+            dropdown.style.display = 'block';
+        }
+
+        // Event listeners
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            const query = e.target.value;
+            showDropdown(query);
+            searchMovies(query);
+        });
+
+        document.getElementById('searchInput').addEventListener('blur', () => {
+            setTimeout(() => {
+                document.getElementById('dropdown').style.display = 'none';
+            }, 200);
+        });
+
+        document.getElementById('searchBtn').addEventListener('click', () => {
+            const query = document.getElementById('searchInput').value;
+            searchMovies(query);
+        });
+
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                e.target.classList.add('active');
+                filterMovies(e.target.dataset.filter);
+            });
+        });
+
+        document.getElementById('closeBtn').addEventListener('click', () => {
+            document.getElementById('movieDetail').style.display = 'none';
+        });
+
+        document.getElementById('movieDetail').addEventListener('click', (e) => {
+            if (e.target.id === 'movieDetail') {
+                document.getElementById('movieDetail').style.display = 'none';
+            }
+        });
+
+        // Initialize
+        renderMovies(movies);
+    </script>
+<script src="api.js"></script>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title ahref>Document</title>
+</head>
+<body style="background-color: black; color: aliceblue;">
+    <h2>IMAGES</h2>
+    <div>
+        <ul id="image">
+            <li><img id ="pizza" src=  "https://images.pexels.com/photos/1082343/pexels-photo-1082343.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" width="200px"></li>
+            <li><img id ="burger" src=  "https://images.pexels.com/photos/1639557/pexels-photo-1639557.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" width="200px"></li>
+            <li><img id ="taco" src= "https://images.pexels.com/photos/4958641/pexels-photo-4958641.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"  width="200px"></li>
+            <li><img  id ="egg" src=  "https://images.pexels.com/photos/1640772/pexels-photo-1640772.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" width="200px"></li>
+            <li><img id ="cereal" src= "https://images.pexels.com/photos/1099680/pexels-photo-1099680.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"  width="200px"></li>
+            <li><img id ="soup" src= "https://images.pexels.com/photos/842571/pexels-photo-842571.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"  width="200px" height="180px"></li>
+        <li style="color: aliceblue;font-size: 100px;" ><a id="GOOGLE" href="https://www.google.co.in/">GOOGLE </a></li>
+        </ul> <!--onclick="alert('egg')"-->
+    </div>
+    
+</body>
+<script>
+  //  document.getElementById('egg').onclick=function ()
+  //  {alert('heu');} propagation ki ability event wale this not feasible featuress less 
+//best approach rn evenst select krne hi pdenge
+//()event objwct
+//log krwane pr src elemnt chilnodes ..events environment mouse click where interviwes click windows ki height width time stamp of clicking  application jahan div whenerver lick circle bn jaye uspr click create elemnt events se
+// type keyboard mouse ...timestamp date...default prevented form submit na hoje kuch aur navigstion rok
+//target.toElement 
+//sourcelement* impcuurenttarget  client position x y screenx screeny
+//alt kry ctrl key shiftkey,codekey,keyboard space text dia user typin correctly
+  document.getElementById('egg').addEventListener('click',function(){
+    
+    
+    
+    
+    //alert
+  })//click event rn many more event nam in quotes
+//('click',function(){} , false defaiult hota but interviews a fewquestions cant be solved without em
+
+//attachEvent() old  
+//jQuery framwork -on 
+
+//event capturing event propagtion event bubling by false usually browsers want this
+//syntax check kab wala kabb
+//images click ul 
+document.getElementById('image').addEventListener('click',function(e){
+
+console.log("clicked inside the ul");
+
+},false)
+//ul click kia owl click kia toh top wala bhi active hona chahiye
+//pehle egg print or images
+//image li ul inside se outside event propag bubling we 
+//pehle egg then image wla
+//if false to true phir img capturing top to bottom bahr wlaa pehle phir andr wala
+document.getElementById('egg').addEventListener('click',function(e){
+
+console.log("egg clicked");
+e.stopPropagation()//upr wale event pr nhi gya only egg clicked aya andr wlaa element inner hi rehgya
+},false)
+
+//gogogle pr click kia google ki site jayegi idont want that default
+
+document.getElementById('GOOGLE').addEventListener('click',function(e){
+console.log("google clicked");
+
+e.preventDefault()//goggle clicked uske niched clicked inside google cause of false pr googgle ki site pr gya ni cause of prevent default
+},false)
+
+
+//+++++++++++EG
+//all theimages i clicked gayab hojayen
+//ek ek id pr jana agr 200img hogi toh main target apporach here ul
+
+document.querySelector('#image').addEventListener('click',function(e){
+console.log(e.target.parentNode);//pointer event aagya on any img or elemnt like google inside the vent i lcicked
+//target bhi ek method kis 
+//taget showing me the whole tag <img wala not from li and clicking on it is hwoing me different atributues liekr rendered size and stuff
+//parent node se whole li element cause i have t remove the wholeimg only here
+
+ //removeit.remove() //esse yeh pura remove hogya when i clicked on ti
+ //maine google pr click kia woh li tha li ka parent ul so whole ul which was targeted was removed
+ //to prevent it checks .tagname
+
+ //if(e.target.tagName==='google'){
+ 
+    console.log(e.target.id);
+    let removeit=e.target.parentNode
+removeit.remove()
+ 
+ //remove child of remove it will be just the img of that list soo we gotta go one level higher to that parent taht is ul jiska child li 
+//removeit.parentNode.removeChild(removeit)
+
+},false)
+
+
+
+
+</script>
+</html>

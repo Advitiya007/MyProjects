@@ -1,0 +1,45 @@
+
+body{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.calc{
+    height: 50vh;
+    width: 50vw;
+    display: grid;
+    grid-template-rows: 300px,repeat(3,1fr);
+    grid-template-columns:200px,repeat(3,1fr) ;
+}
+.screen{
+    background-color: grey;
+}
+.oper{
+    display: flex;
+    justify-content: space-evenly;
+   
+
+}
+.operc{
+    background-color: orange;
+    width: 50px;
+    height: 50px;
+
+}
+.cont{
+    display: grid;
+    grid-template-rows: repeat(3,1fr);
+    grid-template-columns:repeat(3,1fr) ;
+
+
+}
+
+.cells{
+    width: 50px;
+    background-color: grey;
+    margin: 10px;
+    text-align: center;
+    
+}
+
+

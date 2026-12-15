@@ -1,0 +1,62 @@
+<!--https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest/readyState
+status api repsonse code xml http 
+api random user 
+api json formatter
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body style="background-color: black; color: aliceblue;">
+    
+</body>
+<script>
+  //new XMLHttpRequest()//almost ek class hai toh ham esse ek reference chah se rahe hain we create a new keyword
+const urll='https://randomuser.me/api/' 
+const xhr=new XMLHttpRequest()
+console.log(xhr.readyState);//0
+//open available when we would have made xhttpreques
+xhr.open('GET',urll)//dot lgane pr many methods available open 2 parameters method and string m-get we s-url we 
+console.log('here');
+console.log(xhr.readyState);//1
+//cont check ready state status
+//xhr.onreadystatechange//subscribe models firebase cont monitor
+//takes a fxn ki jab state chnage ho kia krna
+xhr.onreadystatechange=function(){
+    console.log(xhr.readyState);//2 3 4
+    if(xhr.readyState===4)
+{
+   // console.log(this.responseText);//kuch aaya ni erropr sa show... could write anything else too ...so we write this to correct
+    //sarra api aagya ...esse response text se hi show hota
+   // const data=this.responseText
+    //console.log(data);//resposne text se jo data aya woh string aaya obj kuch cases mein ataa
+
+    const data=JSON.parse(this.responseText)
+    console.log(typeof data);//object coversiobn
+    console.log(data);
+    console.log(data.results[0].gender);
+    
+    console.log(data.age);
+    
+}
+    
+}
+
+
+//call kia open ko
+xhr.send()
+
+
+//console or document is it a part of core js kinda no it has vars maths 
+//dev tool browser console runtimejs inject
+//js runs thru c++ sb uske upr wrapper
+//v8 engine se apis use kr raha write tomfilee in c++ open sorice js engine
+//v8 github repos
+
+
+
+</script>
+</html>

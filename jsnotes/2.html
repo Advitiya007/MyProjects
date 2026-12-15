@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>PROJECTS 2 API</h1>
+    <button id="stop">STOP</button>
+</body>
+<script>
+    //settimeout
+    //window obj setinterval timeout fxns brwser thru milte hain core js part ni callstack mem in js tasq queue se mita hai
+
+//lauyer intrval are kinda parts of these soo do eead these too
+
+//setTimeout()//handler ...is like a fxn not a namee like cakllback 2nd needs a timeout ke kitne ke baad repeat milisecond mein hota
+setTimeout(function (){
+console.log("adi");//ek bar kaam krdunga time do
+
+},2000)
+//setinterval 2 sec ka interval do and i will repeat this fxn 
+
+const sayname=function (){
+console.log("adi");//ek bar kaam krdunga time do
+
+}
+setTimeout(sayname,2000)//refernce dena not fxn call prints adi after 2 sec same as above
+//document.querySelector('h1').innerHTML="BEST JS SERIES BE CONFIDENT"
+//WE WANT 2SEC KE BAAD YEH KAAM HO
+//CONST USE FXN BNA DIA REF OF FXN IN SETIME JAB TAK us fxn call ni tb tk toh same name hi rahega
+const textchange= function(){
+    document.querySelector('h1').innerHTML="BEST JS SERIES BE CONFIDENT"
+
+}
+
+//setTimeout(textchange,4000)//hogya
+
+//pop ads and stuff like this
+//if i wanna stop that event like 2 sec pehle stop krdia to woh pehle vala naam hi rahega
+//clr timeoutt ref chhahiye komnse setimeout ko htana
+ let c = setTimeout(textchange,2000)
+//when i declare this in const tabhi yeh usko miljata leike tabhi settimeout chlne lgta and 
+// also any change done in setimeout rn
+//  will also be affectedvene though am just giving uit to the var
+//clearTimeout(changeme)//asise lgane ka fayda event pr lgate hain
+//i can also declare let c outside takin woh sbko available ho for insytance if i make 
+//for instance agr mujhe setimeout bhi kis event por lgana toh const uske loop andr declare krna better rahega  
+//let c bahr aur phir andr loop changes and that will be changed yo the whole c var even using let 
+document.querySelector('#stop').addEventListener('click',function(e){
+    clearTimeout(c);
+    console.log("stoped");
+    
+})
+
+
+
+
+
+
+</script>
+</html>

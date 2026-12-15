@@ -1,0 +1,112 @@
+
+<!--https://developer.mozilla.org/en-US/docs/Web/JavaScript/Closures-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Closure aur chai</title>
+</head>
+<body style="background-color: #313131;">
+    <button id="orange">Orange</button>
+    <button id="green">Green</button>
+</body>
+
+    <script>
+// other words, a closure gives a function access to its outer scope. In JavaScript, closures are created every time a function is created, at function creation time.
+//fpor closur elexical scopinf is imp too
+
+
+    // function init() {
+    //     let name = "Mozilla"; 
+    //     function displayName() {
+    //         console.log(name); //name es fxn ke scope ke bahr hai
+    //     }
+    //     displayName();
+    // }
+    // init();
+
+
+    //scope vali theory prove krne ke liye creating another fxn
+// inner2 and inner ar elike children to outer
+
+// function outer(){
+//       let username = "hitesh"}
+//     console.log(username); //yep nhi hua
+    
+
+    // function outer(){
+    //     let username = "hitesh"
+    //     console.log("OUTER", secret);//bda hai asking chote not maang skte 
+    //     function inner(){
+    //         let secret = "my123"
+    //         console.log("inner", username);}
+      //puter andr inner yahan outer ka ref milega
+//inner hitesh....
+
+ 
+    //alag ec bnega pr mem share
+    //bdon se chote
+    //     function innerTwo(){
+    //         console.log("innerTwo", username);
+    //         console.log(secret);//bhab bhai not share
+    //     }
+    //     inner()
+    //     innerTwo()
+
+    // }
+    // outer()
+    // console.log("TOO OUTER", username);//error
+
+//+++++++++++closure
+//fxn  return krdia toh sirf uska fxn eturn ni suka lecical scope bhi return ....closure
+    // function makeFunc() {
+    //     const name = "Mozilla";
+    //     function displayName() {
+    //         console.log(name);
+    //     }
+    //     return displayName;//interesting ref pass of small
+    //esme sirf chote vala ni jayega eske aur bhui taar jude hain like const name toh bda wala bhi chla jayega
+    //pura mem share sirf ec ni...uska oura lexical scope ja raha....
+    // }
+//when fxn caklled for execution uska ec toh tbhi khthm hoogya
+//toh niche jaise manie use call kiaoth toh uska ec khtm phir inner wlaa bhi gone hojega
+//toh where does lecical applly here?
+
+    // const myFunc = makeFunc();
+    // myFunc();
+
+    </script>
+    <script>//++++++++++REAL LIFE AND INTERVIEW+++++++++++
+
+//on click handleer ..esse fxn chahiye hota
+
+        // document.getElementById("orange").onclick = function(){
+        //     document.body.style.backgroundColor = `orange`
+        // }
+        // document.getElementById("green").onclick = function(){
+        //     document.body.style.backgroundColor = `green`
+        // }
+        //if 500 ubutton uspr diff color 
+        //toh button diff diff ho skta hai leke woh jow ork kren woh toh same 
+        //click handler color pass krwaynege
+
+        function clickHandler(color){
+            // document.body.style.backgroundColor = `${color}`
+//upr fxn ke color ka access hain niche vale ka yep hai
+            return function(){
+                document.body.style.backgroundColor = `${color}`
+            }
+        }
+//agr maine () nhi dala gave refernece pf fxn that means tehe def
+//sirf aise bui ni kr skte yoh beceh mein orange pass 
+//pr yeh aise hi hogya without clicking the button aise hi execute hogya
+//return type exoected that ek fxn pr hamne sidha execute krwa dia
+//so change defination 
+//onlick handler jo bhi fxn s evalue return ho rhai hai wohi de rHA
+        document.getElementById('orange').onclick = clickHandler("orange")
+        document.getElementById('green').onclick = clickHandler("green")
+
+    </script>
+</html>

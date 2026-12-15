@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>2ND FILE</h1>
+    <button id="start">START</button>
+    <button id="stop">STOP</button>
+
+
+</body>
+<script>
+    //seinterval
+    let interval;//bahr declare takin gloabbaly available
+   let date=function(str){//const ke andr set interval introduce krwadia //ek date ke andr ek fxn bna dia us fxn ka refernce setintervale mein d aaldia
+        console.log("123",Date.now());
+    }
+   //3rd para can also be passed
+   // clearInterval(id)//ab ek bar bhi run ni
+  
+document.querySelector('#start').addEventListener('click',function(){
+    interval = setInterval(date,1000,"hi")//yahan pr maine ese const ke andr ala toh yeh kind of call hota hai that is y start button ke ndr hi daldia
+    //value change hogi kmodify as seen using the i examole below so we know this is also accesible to thelower block too
+    console.log("fghjk");
+    
+})
+document.querySelector('#stop').addEventListener('click',function(){
+    
+    clearInterval(interval)
+    console.log(" :dsgfjk");
+    
+})
+let i=300;
+if(i=32)
+console.log(i);
+if(i==300)
+console.log(i);//i val change to 32
+
+
+
+</script>
+</html>

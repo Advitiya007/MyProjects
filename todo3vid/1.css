@@ -1,0 +1,41 @@
+*{
+    margin:0px;
+}
+body{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.heading{
+    display: flex;
+    justify-content: space-evenly;
+    margin: 0px;
+    font: 1em sans-serif;
+    
+    /* padding: 30px; */
+}
+.cont{
+    /* display: flex; */
+    height: fit-content;
+    min-width: 300px;
+    border-radius: 10px;
+font-family: Verdana, Geneva, Tahoma, sans-serif;
+    width: auto;
+border: 2px solid black;
+background-color: #f8f5f5;
+box-shadow: 0 30px 30px rgb(67, 64, 64);
+}
+h1{
+    font-size: larger;
+    color: black;
+}
+
+p{
+    color: black;
+}
+
+.tasklist{
+
+    grid-template-columns: (3,1fr);
+
+}

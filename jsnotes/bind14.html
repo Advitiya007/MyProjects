@@ -1,0 +1,46 @@
+<!--//bind call abhi kahin ni 
+//call usecase callstacglobal fxns exe cpntext pura ec leke aata
+//default gal;obal browswe apis
+//curent ex context this
+
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button>click</button>
+</body>
+<script>
+    class React {
+        constructor(){
+            this.library = "React"
+            this.server = "https://localhost:300"
+
+            //requirement ki hme ek toh buttpon ka refernec miljaye aur
+            //click klkne epr woh kuch show krde ki click hogya hai
+            //like form submit hojeg ayuur somhting
+            document
+                .querySelector('button')
+                .addEventListener('click', this.handleClick.bind(this))
+             //this taki upr wale pura this ka ref bhi toh aajaye bind krna hoga 
+             //button ka ref nothing overwritten
+             //call se toh aiwe ki nwa ref pass usse upr 
+        }//clcik track handcle click direct kam rkega ni cause ref hai ni tih this
+        //toh hamne yeh bna dia 
+        //yeh bhi access krlete hain ki server access ho raha ki nhi
+        handleClick(){
+            console.log("button clicked");
+            console.log(this.server);//maine abhi bind use ni kia and this is hsowing me undefined cause my this ref is lost somewhere 
+            //like so we used call fxn
+            //log this ka ref hai 
+            //this kisne call kia docu query button toh button ka ref toh hai
+        }//
+    }
+
+    const app = new React()
+</script>
+</html>
